@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PowerLab Renewables — UK Renewable Technology Consultants</title>
+<meta name="description" content="PowerLab Renewables provides independent renewable energy feasibility studies, tender management and project delivery for UK businesses. Solar, EV, heat pumps, voltage optimisation and more.">
+<link rel="stylesheet" href="style.css">
+<style>
+/* HOME-SPECIFIC */
+.hero { min-height: 100svh; padding: 0 var(--px); display: flex; align-items: center; background: var(--off-white); position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: -100px; right: -60px; width: min(600px,80vw); height: min(600px,80vw); background: radial-gradient(circle, rgba(15,206,104,0.08) 0%, transparent 65%); pointer-events: none; }
+.hero-inner { max-width: 1100px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; padding: 5rem 0 3rem; }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 7px; background: var(--green-light); color: var(--green); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.8rem; border-radius: 100px; margin-bottom: 1.5rem; }
+.eyebrow-dot { width: 5px; height: 5px; background: var(--green-mid); border-radius: 50%; flex-shrink: 0; }
+.hero h1 { margin-bottom: 1.25rem; }
+.hero-body { font-size: 0.95rem; font-weight: 300; color: var(--ink-60); line-height: 1.75; max-width: 400px; margin-bottom: 2rem; }
+.hero-actions { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.hero-trust { display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+.trust-num { font-family: 'Instrument Serif', serif; font-size: 1.7rem; color: var(--green); line-height: 1; }
+.trust-label { font-size: 0.72rem; color: var(--ink-30); margin-top: 2px; }
+.hero-card-stack { display: flex; flex-direction: column; gap: 7px; }
+.h-card { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.1rem; display: flex; align-items: center; gap: 0.8rem; animation: fadeUp 0.5s both; }
+.h-card:nth-child(1){animation-delay:.05s}.h-card:nth-child(2){animation-delay:.15s}.h-card:nth-child(3){animation-delay:.25s}.h-card:nth-child(4){animation-delay:.35s}.h-card:nth-child(5){animation-delay:.45s}
+@keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+.h-card-icon { width: 34px; height: 34px; flex-shrink: 0; background: var(--green-light); border-radius: 9px; display: flex; align-items: center; justify-content: center; }
+.h-card-icon svg { width: 17px; height: 17px; stroke: var(--green); fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.h-card-main { flex: 1; min-width: 0; }
+.h-card-label { font-size: 0.8rem; font-weight: 500; color: var(--ink); }
+.h-card-sub { font-size: 0.7rem; color: var(--ink-30); margin-top: 1px; }
+.h-card-badge { font-size: 0.68rem; font-weight: 500; padding: 0.18rem 0.55rem; border-radius: 6px; white-space: nowrap; flex-shrink: 0; }
+.badge-green { background: var(--green-light); color: var(--green); }
+.badge-gray { background: var(--ink-5); color: var(--ink-60); }
+.hero-summary-card { margin-top: 7px; background: var(--green); border-radius: 12px; padding: 1.1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; animation: fadeUp 0.5s 0.55s both; }
+.hsc-label { font-size: 0.75rem; color: rgba(255,255,255,0.65); }
+.hsc-value { font-family: 'Instrument Serif', serif; font-size: 1.6rem; color: white; line-height: 1; margin-top: 2px; }
+.hsc-tag { font-size: 0.68rem; color: rgba(255,255,255,0.5); }
+
+/* SERVICES GRID */
+.services-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+.services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+.service-tile { background: var(--white); padding: 1.75rem; transition: background 0.15s; text-decoration: none; display: block; }
+.service-tile:hover { background: var(--off-white); }
+.st-icon { width: 36px; height: 36px; background: var(--green-light); border-radius: 9px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.875rem; }
+.st-icon svg { width: 19px; height: 19px; stroke: var(--green); fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.st-name { font-size: 0.9rem; font-weight: 500; color: var(--ink); margin-bottom: 0.3rem; }
+.st-desc { font-size: 0.78rem; color: var(--ink-60); line-height: 1.6; }
+
+/* PROCESS STEPS */
+.steps-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.25rem; }
+.step-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; transition: box-shadow 0.2s, transform 0.2s; }
+.step-card:hover { box-shadow: 0 8px 32px rgba(13,15,11,0.07); transform: translateY(-2px); }
+.step-num { font-family: 'Instrument Serif', serif; font-size: 2.8rem; font-weight: 400; color: rgba(13,15,11,0.07); line-height: 1; margin-bottom: 1rem; }
+.step-title { font-size: 0.95rem; font-weight: 600; color: var(--ink); margin-bottom: 0.4rem; }
+.step-body { font-size: 0.8rem; color: var(--ink-60); line-height: 1.65; margin-bottom: 1.25rem; }
+.step-prices { display: flex; flex-direction: column; gap: 5px; }
+
+/* STATS ROW */
+.stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+.stat-cell { background: var(--white); padding: 2rem; text-align: center; }
+
+@media(max-width:900px){
+  .hero-inner { grid-template-columns: 1fr; padding: 5rem 0 2.5rem; }
+  .hero-body { max-width: 100%; }
+  .hero-right { display: none; }
+  .services-grid { grid-template-columns: repeat(2,1fr); }
+  .steps-row { grid-template-columns: 1fr; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .services-top { flex-direction: column; align-items: flex-start; }
+}
+@media(max-width:600px){
+  .services-grid { grid-template-columns: 1fr; }
+  .hero-right { display: block; }
+  .h-card-sub { display: none; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow"><span class="eyebrow-dot"></span>UK Renewable Technology Consultants</div>
+      <h1>Helping UK businesses invest in <em>cleaner energy.</em></h1>
+      <p class="hero-body">Independent feasibility studies, tender management and project support — everything you need to make confident renewable energy decisions.</p>
+      <div class="hero-actions">
+        <a href="contact.html" class="btn btn-dark">Start a feasibility study</a>
+        <a href="services.html" class="btn btn-outline">See all services</a>
+      </div>
+      <div class="hero-trust">
+        <div><div class="trust-num">500+</div><div class="trust-label">Studies completed</div></div>
+        <div><div class="trust-num">£40M+</div><div class="trust-label">Savings identified</div></div>
+        <div><div class="trust-num">98%</div><div class="trust-label">Client satisfaction</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card-stack">
+        <div class="h-card"><div class="h-card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></div><div class="h-card-main"><div class="h-card-label">Solar PV</div><div class="h-card-sub">Rooftop &amp; ground-mount</div></div><span class="h-card-badge badge-green">+34% ROI</span></div>
+        <div class="h-card"><div class="h-card-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div class="h-card-main"><div class="h-card-label">Voltage Optimisation</div><div class="h-card-sub">Site-wide efficiency</div></div><span class="h-card-badge badge-green">−18% usage</span></div>
+        <div class="h-card"><div class="h-card-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg></div><div class="h-card-main"><div class="h-card-label">Battery Storage</div><div class="h-card-sub">Peak demand reduction</div></div><span class="h-card-badge badge-gray">Assessed</span></div>
+        <div class="h-card"><div class="h-card-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div class="h-card-main"><div class="h-card-label">EV Charging</div><div class="h-card-sub">Fleet &amp; visitor</div></div><span class="h-card-badge badge-gray">Assessed</span></div>
+        <div class="h-card"><div class="h-card-icon"><svg viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg></div><div class="h-card-main"><div class="h-card-label">Heat Systems</div><div class="h-card-sub">ASHP &amp; GSHP</div></div><span class="h-card-badge badge-green">Recommended</span></div>
+      </div>
+      <div class="hero-summary-card"><div><div class="hsc-label">Projected annual saving</div><div class="hsc-value">£57,500</div></div><div class="hsc-tag">Example study output</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <div class="trust-bar-label">Trusted by</div>
+    <div class="trust-logos">
+      <div class="trust-logo-item"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>Manufacturing</div>
+      <div class="trust-logo-item"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="6" x2="15" y2="6"/><line x1="9" y1="10" x2="15" y2="10"/></svg>Commercial estates</div>
+      <div class="trust-logo-item"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Retail groups</div>
+      <div class="trust-logo-item"><svg viewBox="0 0 24 24"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg>Industrial sites</div>
+      <div class="trust-logo-item"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><line x1="12" y1="12" x2="12" y2="22"/></svg>Agricultural</div>
+      <div class="trust-logo-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Public sector</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES OVERVIEW -->
+<section id="services" style="background:var(--white)">
+  <div class="section-inner">
+    <div class="services-top">
+      <div><span class="section-label">Services</span><h2>Every technology.<br>One study.</h2></div>
+      <p class="section-sub" style="max-width:340px;font-size:0.875rem;">We assess every viable renewable technology for your site and give you an unbiased picture of what will actually work — and what won't.</p>
+    </div>
+    <div class="services-grid">
+      <a href="solar.html" class="service-tile"><div class="st-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></div><div class="st-name">Solar PV</div><div class="st-desc">Rooftop, ground-mount and carport solar with full generation and payback modelling.</div></a>
+      <a href="heat-systems.html" class="service-tile"><div class="st-icon"><svg viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg></div><div class="st-name">Heat Systems</div><div class="st-desc">Air and ground source heat pumps, district heating and low-carbon thermal solutions.</div></a>
+      <a href="voltage-optimisation.html" class="service-tile"><div class="st-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div class="st-name">Voltage Optimisation</div><div class="st-desc">Reduce consumption and protect equipment by optimising your incoming supply voltage.</div></a>
+      <a href="ev-charging.html" class="service-tile"><div class="st-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div class="st-name">EV Charging</div><div class="st-desc">Workplace, fleet and visitor charging infrastructure — smart-ready and grid-compliant.</div></a>
+      <a href="battery-storage.html" class="service-tile"><div class="st-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg></div><div class="st-name">Battery Storage</div><div class="st-desc">Reduce peak demand charges and enable time-of-use arbitrage with energy storage.</div></a>
+      <a href="led-lighting.html" class="service-tile"><div class="st-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div><div class="st-name">LED Lighting</div><div class="st-desc">Smart lighting upgrades with occupancy sensing, daylight harvesting and controls.</div></a>
+      <a href="wind-energy.html" class="service-tile"><div class="st-icon"><svg viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg></div><div class="st-name">Wind Energy</div><div class="st-desc">Small-scale wind turbine feasibility for rural, industrial and agricultural sites.</div></a>
+      <a href="energy-bills.html" class="service-tile"><div class="st-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="st-name">Energy Bill Reduction</div><div class="st-desc">Tariff analysis, half-hourly data review and procurement strategy to cut costs now.</div></a>
+      <a href="carbon-net-zero.html" class="service-tile"><div class="st-icon"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><div class="st-name">Carbon &amp; Net Zero</div><div class="st-desc">Scope 1–3 emissions analysis, net zero roadmaps and carbon reporting support.</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS PREVIEW -->
+<section style="background:var(--off-white)">
+  <div class="section-inner">
+    <div style="max-width:560px;margin-bottom:3rem">
+      <span class="section-label">How It Works</span>
+      <h2>From assessment to installation</h2>
+      <p class="section-sub" style="margin-top:0.75rem">A clear three-step process that takes you from initial feasibility through to certified installation.</p>
+    </div>
+    <div class="steps-row">
+      <div class="step-card"><div class="step-num">01</div><div class="step-title">Feasibility Study</div><div class="step-body">We model every viable renewable technology for your site — with a full cost-versus-savings breakdown and clear recommendations.</div><div class="step-prices"><div class="price-tag"><span class="price-tag-label">Desktop (remote)</span><span class="price-tag-value">£400</span></div><div class="price-tag"><span class="price-tag-label">On-site proposal</span><span class="price-tag-value">£2,500</span></div></div></div>
+      <div class="step-card"><div class="step-num">02</div><div class="step-title">Tender Exercise</div><div class="step-body">We run a full tender connecting you with up to three top-rated, certified local installers per technology for accurate, competitive quotes.</div><div class="step-prices"><div class="price-tag"><span class="price-tag-label">Per technology</span><span class="price-tag-value">£150–£450</span></div></div></div>
+      <div class="step-card"><div class="step-num">03</div><div class="step-title">Project Delivery</div><div class="step-body">For larger projects, dedicated account and project management keeps everything on time and on budget through to commissioning.</div><div class="step-prices"><div class="price-tag"><span class="price-tag-label">Large projects</span><span class="price-tag-value">Bespoke</span></div></div></div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem"><a href="how-it-works.html" class="btn btn-outline">See the full process &rarr;</a></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section style="background:var(--white)">
+  <div class="section-inner">
+    <div class="stats-row">
+      <div class="stat-cell"><div class="stat-num">500+</div><div class="stat-label">Studies completed</div></div>
+      <div class="stat-cell"><div class="stat-num">£40M+</div><div class="stat-label">Client savings identified</div></div>
+      <div class="stat-cell"><div class="stat-num">98%</div><div class="stat-label">Client satisfaction</div></div>
+      <div class="stat-cell"><div class="stat-num">UK-wide</div><div class="stat-label">On-site coverage</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div style="padding:clamp(2rem,5vw,4rem) 0">
+  <div class="cta-banner">
+    <div>
+      <div class="cta-banner-eyebrow">Get Started</div>
+      <h2>Ready to cut your energy costs?</h2>
+      <p>Book a desktop or on-site feasibility study and receive a full breakdown of your renewable energy opportunities — with clear financials and expert recommendations.</p>
+    </div>
+    <div class="cta-banner-right">
+      <a href="contact.html" class="btn btn-lime">Request a feasibility study</a>
+      <a href="pricing.html" class="btn btn-outline" style="border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.6)">View pricing</a>
+    </div>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+<script src="shared.js"></script>
+</body>
+</html>
